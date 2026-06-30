@@ -1,29 +1,51 @@
-function Posts() {
+import React, { useState } from 'react';
+
+function Posts({ post }) {
+  // 💡 เอาค่า likes ที่ส่งมาจากพร็อพมาตั้งเป็นค่าเริ่มต้นใน State ของตัวเอง
+  const [likes, setLikes] = useState(post.likes);
+
+  const handleLike = () => {
+    setLikes(prev => prev + 1);
+  };
+
+  const handleDislike = () => {
+    setLikes(prev => (prev > 0 ? prev - 1 : 0));
+  };
+
   return (
-    <div class="app-wrapper">
-      <h1 class="app-title">Posts</h1>
-      <div class="post-list">
-        <div class="post-item">
-          <div class="post-header">
-            <h2>Post Title #1</h2>
-            <div class="post-social-media-stats">
-              <span class="stats-topic">Likes: </span>
-              <span class="post-likes">10</span>
-            </div>
-          </div>
-          <p class="post-content">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus
-            vel turpis vestibulum, aliquet ipsum vitae, auctor risus. Morbi
-            tincidunt, leo non molestie consectetur, elit libero faucibus
-            tellus, sed fringilla tortor libero sit amet odio. Maecenas sed ante
-            condimentum mauris euismod pellentesque eu eu justo...
-          </p>
-          <div class="post-actions">
-            <button class="like-button">Like</button>
-            <button class="dislike-button">Dislike</button>
-          </div>
+    // เปลี่ยนเป็น .post-item เพื่อให้ตรงกับ CSS หลัก
+    <div className="post-item">
+      
+      {/* ส่วนหัว: Title และ Likes (ตรงกับ .post-header) */}
+      <div className="post-header">
+        <h2 className="app-title">
+          {post.title}
+        </h2>
+        <div>
+          Likes: <span>{likes}</span>
         </div>
       </div>
+      
+      {/* ส่วนเนื้อหา (ตรงกับ .post-content) */}
+      <div className="post-content">
+        <p>{post.content}</p>
+      </div>
+      
+      {/* ปุ่ม Action (ตรงกับ .post-actions และ .like-button) */}
+      <div className="post-actions">
+        <button 
+          onClick={handleLike}
+          className="like-button"
+        >
+          Like
+        </button>
+        <button 
+          onClick={handleDislike}
+        >
+          Dislike
+        </button>
+      </div>
+
     </div>
   );
 }
